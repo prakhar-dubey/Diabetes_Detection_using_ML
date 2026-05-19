@@ -9,14 +9,15 @@ app = Flask(__name__)
 # =========================
 
 classification_model = joblib.load(
-    'models/random_forest_model.pkl'
+    'models/best_model_random_forest.pkl'
 )
 scaler = joblib.load(
     'models/scaler.pkl'
 )
 regression_model = joblib.load(
-    'models/regression_model.pkl'
+    'models/best_polynomial_model.pkl'
 )
+poly = joblib.load("models/polynomial_transformer.pkl")
 
 # =========================
 # HOME ROUTE
@@ -166,26 +167,30 @@ def predict():
         # =========================
 
         regression_features = np.array([
-            [
-                gender,
-                age,
-                hypertension,
-                heart_disease,
-                smoking_history,
-                bmi,
-                diabetes_prediction[0]
-            ]
-        ])
+    [
+        gender,
+        age,
+        hypertension,
+        heart_disease,
+        smoking_history,
+        bmi,
+        blood_glucose_level,
+        hba1c_level
+    ]
+])
 
         # =========================
         # REGRESSION PREDICTION
         # =========================
-
+        regression_features_poly = poly.transform(
+            regression_features
+        )
         regression_prediction = (
             regression_model.predict(
-                regression_features
+                regression_features_poly
             )
         )
+        
 
         return render_template(
 
