@@ -25,7 +25,9 @@ An end-to-end Machine Learning project for predicting diabetes using medical and
 - Matplotlib
 - Scikit-learn
 - Imbalanced-learn
-- Streamlit
+- Flask
+- HTML
+- CSS
 - Joblib
 
 ---
