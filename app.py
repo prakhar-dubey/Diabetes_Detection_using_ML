@@ -4,9 +4,7 @@ import joblib
 
 app = Flask(__name__)
 
-# =========================
 # LOAD MODELS
-# =========================
 
 classification_model = joblib.load(
     'models/best_model_random_forest.pkl'
